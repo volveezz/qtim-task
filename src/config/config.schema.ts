@@ -27,6 +27,10 @@ export class EnvironmentVariables {
     @IsString()
     DATABASE_NAME!: string;
 
+    @IsNumber()
+    @Transform(({ value }) => parseInt(value as string, 10))
+    DATABASE_PORT: number = 5432;
+
     @IsString()
     REDIS_HOST!: string;
 

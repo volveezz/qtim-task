@@ -1,8 +1,8 @@
 version: '3.8'
 
 services:
-      postgres:
-    image: postgres:17-alpine
+    postgres:
+        image: postgres:17-alpine
         container_name: qtim-postgres
         restart: unless-stopped
         environment:
@@ -16,8 +16,8 @@ services:
         networks:
             - qtim-network
 
-      redis:
-    image: redis:8-alpine
+    redis:
+        image: redis:8-alpine
         container_name: qtim-redis
         restart: unless-stopped
         ports:
