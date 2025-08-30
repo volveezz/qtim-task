@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import { Article } from '../../articles/entities/article.entity';
 
 @Entity('users')
 export class User {
@@ -16,6 +17,9 @@ export class User {
 
     @Column()
     lastName!: string;
+
+    @OneToMany(() => Article, (article) => article.author)
+    articles!: Article[];
 
     @CreateDateColumn()
     createdAt!: Date;
