@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ConfigModule } from '@nestjs/config';
+import { CustomCacheModule } from './cache/cache.module.js';
+import { validate } from './config/config.schema.js';
+import { DatabaseModule } from './database/database.module.js';
+import { HealthModule } from './health/health.module.js';
 
-@Module({ imports: [], controllers: [AppController], providers: [AppService] })
+@Module({
+    imports: [ConfigModule.forRoot({ isGlobal: true, validate }), DatabaseModule, CustomCacheModule, HealthModule],
+})
 export class AppModule {}
