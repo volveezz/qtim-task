@@ -6,6 +6,7 @@ import {
     HttpCode,
     HttpStatus,
     Param,
+    ParseIntPipe,
     ParseUUIDPipe,
     Patch,
     Post,
@@ -34,30 +35,32 @@ export class ArticlesController {
     }
 
     @Get()
-    async findAll(@Query(ValidationPipe) query: QueryArticlesDto) {
-        return this.articlesService.findAll(query);
+    @UseGuards(JwtAuthGuard)
+    async findAll(@Query(ValidationPipe) query: QueryArticlesDto, @Request() req: RequestWithUser) {
+        return this.articlesService.findAll(query, req.user.id);
     }
 
-    @Get(':id')
-    async findOne(@Param('id', ParseUUIDPipe) id: string) {
-        return this.articlesService.findOne(id);
+    @Get(':articleId')
+    @UseGuards(JwtAuthGuard)
+    async findOne(@Param('articleId', ParseIntPipe) articleId: number, @Request() req: RequestWithUser) {
+        return this.articlesService.findOne(req.user.id, articleId);
     }
 
-    @Patch(':id')
+    @Patch(':articleId')
     @UseGuards(JwtAuthGuard)
     async update(
-        @Param('id', ParseUUIDPipe) id: string,
+        @Param('articleId', ParseIntPipe) articleId: number,
         @Body(ValidationPipe) updateArticleDto: UpdateArticleDto,
         @Request() req: RequestWithUser
     ) {
-        return this.articlesService.update(id, updateArticleDto, req.user.id);
+        return this.articlesService.update(req.user.id, articleId, updateArticleDto);
     }
 
-    @Delete(':id')
+    @Delete(':articleId')
     @UseGuards(JwtAuthGuard)
     @HttpCode(HttpStatus.NO_CONTENT)
-    async remove(@Param('id', ParseUUIDPipe) id: string, @Request() req: RequestWithUser) {
-        await this.articlesService.remove(id, req.user.id);
+    async remove(@Param('articleId', ParseIntPipe) articleId: number, @Request() req: RequestWithUser) {
+        await this.articlesService.remove(req.user.id, articleId);
     }
 
     @Get('author/:authorId')

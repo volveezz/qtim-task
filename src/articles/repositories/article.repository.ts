@@ -35,12 +35,12 @@ export class ArticleRepository {
         return this.repository.save(article);
     }
 
-    async findById(id: string): Promise<Article | null> {
-        return this.repository.findOne({ where: { id }, relations: ['author'] });
+    async findById(authorId: string, id: number): Promise<Article | null> {
+        return this.repository.findOne({ where: { id, authorId }, relations: ['author'] });
     }
 
-    async findByIdWithoutRelations(id: string): Promise<Article | null> {
-        return this.repository.findOne({ where: { id } });
+    async findByIdWithoutRelations(authorId: string, id: number): Promise<Article | null> {
+        return this.repository.findOne({ where: { id, authorId } });
     }
 
     async findAll(
@@ -69,13 +69,13 @@ export class ArticleRepository {
         return this.repository.find({ where: { authorId }, relations: ['author'], order: { publicationDate: 'DESC' } });
     }
 
-    async update(id: string, updateData: Partial<Article>): Promise<Article | null> {
-        await this.repository.update(id, updateData);
-        return this.findById(id);
+    async update(authorId: string, id: number, updateData: Partial<Article>): Promise<Article | null> {
+        await this.repository.update({ id, authorId }, updateData);
+        return this.findById(authorId, id);
     }
 
-    async delete(id: string): Promise<boolean> {
-        const result = await this.repository.delete(id);
+    async delete(authorId: string, id: number): Promise<boolean> {
+        const result = await this.repository.delete({ id, authorId });
         return result.affected && result.affected > 0 ? true : false;
     }
 

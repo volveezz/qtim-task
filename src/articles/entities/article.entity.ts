@@ -14,8 +14,8 @@ import { User } from '../../users/entities/user.entity';
 @Index(['publicationDate'])
 @Index(['authorId'])
 export class Article {
-    @PrimaryGeneratedColumn('uuid')
-    id!: string;
+    @PrimaryGeneratedColumn()
+    id!: number;
 
     @Column({ type: 'varchar', length: 255 })
     title!: string;
