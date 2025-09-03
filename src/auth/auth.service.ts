@@ -3,10 +3,10 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
 import { Repository } from 'typeorm';
-import { User } from '../users/entities/user.entity';
-import { AuthDto } from './dto/auth.dto';
-import { RegisterDto } from './dto/register.dto';
-import { JwtPayload } from './interfaces/jwt-payload.interface';
+import { User } from '../users/entities/user.entity.js';
+import { AuthDto } from './dto/auth.dto.js';
+import { RegisterDto } from './dto/register.dto.js';
+import { JwtPayload } from './interfaces/jwt-payload.interface.js';
 
 @Injectable()
 export class AuthService {

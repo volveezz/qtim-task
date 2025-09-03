@@ -1,9 +1,9 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { Cache } from 'cache-manager';
-import { CreateArticleDto, QueryArticlesDto, UpdateArticleDto } from './dto';
-import { Article } from './entities/article.entity';
-import { ArticleRepository, PaginatedResult } from './repositories/article.repository';
+import { CreateArticleDto, QueryArticlesDto, UpdateArticleDto } from './dto/index.js';
+import { Article } from './entities/article.entity.js';
+import { ArticleRepository, PaginatedResult } from './repositories/article.repository.js';
 
 @Injectable()
 export class ArticlesService {
@@ -37,7 +37,7 @@ export class ArticlesService {
         return this.paginateArticles(filtered, query.page || 1, query.limit || 10);
     }
 
-    async findOne(accountId: string, articleId: number): Promise<Article> {
+    async findOne(accountId: string, articleId: string): Promise<Article> {
         const cacheKey = `${accountId}_${articleId}`;
         const cached = await this.cache.get<Article>(cacheKey);
         if (cached) return cached;
@@ -51,7 +51,7 @@ export class ArticlesService {
         return article;
     }
 
-    async update(accountId: string, articleId: number, updateArticleDto: UpdateArticleDto) {
+    async update(accountId: string, articleId: string, updateArticleDto: UpdateArticleDto) {
         const updateData = {
             ...updateArticleDto,
             publicationDate: updateArticleDto.publicationDate ? new Date(updateArticleDto.publicationDate) : undefined,
@@ -68,7 +68,7 @@ export class ArticlesService {
         return updatedArticle;
     }
 
-    async remove(accountId: string, articleId: number) {
+    async remove(accountId: string, articleId: string) {
         const deleted = await this.articleRepository.delete(accountId, articleId);
         if (!deleted) {
             throw new NotFoundException(`Article with Id ${articleId} not found`);

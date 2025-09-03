@@ -1,5 +1,5 @@
 import { plainToInstance, Transform } from 'class-transformer';
-import { IsEnum, IsNumber, IsString, validateSync } from 'class-validator';
+import { IsEnum, IsNumber, IsOptional, IsString, validateSync } from 'class-validator';
 
 enum Environment {
     Development = 'development',
@@ -36,8 +36,9 @@ export class EnvironmentVariables {
 
     @IsNumber()
     @Transform(({ value }) => parseInt(value as string, 10))
-    REDIS_PORT!: number;
+    REDIS_PORT: number = 6379;
 
+    @IsOptional()
     @IsString()
     REDIS_PASSWORD?: string;
 

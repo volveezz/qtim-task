@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { ArticlesModule } from './articles/articles.module';
-import { AuthModule } from './auth/auth.module';
+import { ArticlesModule } from './articles/articles.module.js';
+import { AuthModule } from './auth/auth.module.js';
 import { CustomCacheModule } from './cache/cache.module.js';
 import { validate } from './config/config.schema.js';
 import { DatabaseModule } from './database/database.module.js';

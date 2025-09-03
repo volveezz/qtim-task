@@ -6,16 +6,17 @@ import {
     JoinColumn,
     ManyToOne,
     PrimaryGeneratedColumn,
+    type Relation,
     UpdateDateColumn,
 } from 'typeorm';
-import { User } from '../../users/entities/user.entity';
+import { User } from '../../users/entities/user.entity.js';
 
 @Entity('articles')
 @Index(['publicationDate'])
 @Index(['authorId'])
 export class Article {
-    @PrimaryGeneratedColumn()
-    id!: number;
+    @PrimaryGeneratedColumn('uuid')
+    id!: string;
 
     @Column({ type: 'varchar', length: 255 })
     title!: string;
@@ -31,7 +32,7 @@ export class Article {
 
     @ManyToOne(() => User, { eager: false })
     @JoinColumn({ name: 'authorId' })
-    author!: User;
+    author!: Relation<User>;
 
     @CreateDateColumn()
     createdAt!: Date;

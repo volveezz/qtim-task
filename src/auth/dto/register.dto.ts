@@ -1,16 +1,19 @@
-import { IsNotEmpty, IsString, MinLength } from 'class-validator';
-import { AuthDto } from './auth.dto';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
+import { AuthDto } from './auth.dto.js';
 
 export class RegisterDto extends AuthDto {
+    @ApiProperty()
     @IsString()
     @IsNotEmpty()
-    @MinLength(6)
     declare password: string;
 
+    @ApiProperty()
     @IsString()
     @IsNotEmpty()
     firstName!: string;
 
+    @ApiProperty()
     @IsString()
     @IsNotEmpty()
     lastName!: string;

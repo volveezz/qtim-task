@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, SelectQueryBuilder } from 'typeorm';
-import { Article } from '../entities/article.entity';
+import { Article } from '../entities/article.entity.js';
 
 export interface ArticleFilters {
     authorId?: string;
@@ -35,11 +35,11 @@ export class ArticleRepository {
         return this.repository.save(article);
     }
 
-    async findById(authorId: string, id: number): Promise<Article | null> {
+    async findById(authorId: string, id: string): Promise<Article | null> {
         return this.repository.findOne({ where: { id, authorId }, relations: ['author'] });
     }
 
-    async findByIdWithoutRelations(authorId: string, id: number): Promise<Article | null> {
+    async findByIdWithoutRelations(authorId: string, id: string): Promise<Article | null> {
         return this.repository.findOne({ where: { id, authorId } });
     }
 
@@ -69,12 +69,12 @@ export class ArticleRepository {
         return this.repository.find({ where: { authorId }, relations: ['author'], order: { publicationDate: 'DESC' } });
     }
 
-    async update(authorId: string, id: number, updateData: Partial<Article>): Promise<Article | null> {
+    async update(authorId: string, id: string, updateData: Partial<Article>): Promise<Article | null> {
         await this.repository.update({ id, authorId }, updateData);
         return this.findById(authorId, id);
     }
 
-    async delete(authorId: string, id: number): Promise<boolean> {
+    async delete(authorId: string, id: string): Promise<boolean> {
         const result = await this.repository.delete({ id, authorId });
         return result.affected && result.affected > 0 ? true : false;
     }

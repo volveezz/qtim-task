@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ArticlesController } from './articles.controller';
-import { ArticlesService } from './articles.service';
-import { Article } from './entities/article.entity';
-import { ArticleRepository } from './repositories/article.repository';
+import { ArticlesController } from './articles.controller.js';
+import { ArticlesService } from './articles.service.js';
+import { Article } from './entities/article.entity.js';
+import { ArticleRepository } from './repositories/article.repository.js';
 
 @Module({
     imports: [TypeOrmModule.forFeature([Article])],
